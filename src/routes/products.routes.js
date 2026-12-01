@@ -1,0 +1,18 @@
+import { Router } from "express";
+import {
+  getAllProducts,
+  getProductById,
+  createProduct
+} from "../controllers/products.controller.js";
+
+const router = Router();
+
+console.log("ROUTES CARGADAS");
+
+router.get("/", getAllProducts);
+
+router.get("/:id", getProductById);
+
+router.post("/create", createProduct);
+
+export default router;
