@@ -1,4 +1,5 @@
 import { Router } from "express";
+
 import {
   getAllProducts,
   getProductById,
@@ -6,14 +7,24 @@ import {
   deleteProduct
 } from "../controllers/products.controller.js";
 
+import { authMiddleware } from "../middlewares/auth.middleware.js";
+
 const router = Router();
 
 router.get("/", getAllProducts);
 
 router.get("/:id", getProductById);
 
-router.post("/create", createProduct);
+router.post(
+  "/create",
+  authMiddleware,
+  createProduct
+);
 
-router.delete("/:id", deleteProduct);
+router.delete(
+  "/:id",
+  authMiddleware,
+  deleteProduct
+);
 
 export default router;
