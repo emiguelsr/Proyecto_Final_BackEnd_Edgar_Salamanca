@@ -1,17 +1,8 @@
 import { Router } from "express";
+import { login } from "../controllers/auth.controller.js";
 
 const router = Router();
 
-router.get("/", (req, res) => {
-  res.json({
-    mensaje: "AUTH OK"
-  });
-});
-
-router.post("/login", (req, res) => {
-  res.json({
-    mensaje: "LOGIN OK"
-  });
-});
+router.post("/login", login);
 
 export default router;

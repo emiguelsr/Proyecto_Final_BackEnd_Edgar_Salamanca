@@ -1,21 +1,30 @@
 import express from "express";
 import dotenv from "dotenv";
 
+import productsRouter from "./src/routes/products.routes.js";
+import authRouter from "./src/routes/auth.routes.js";
+
+import { notFoundMiddleware } from "./src/middlewares/notFound.middleware.js";
+
 dotenv.config();
 
-console.log(dotenv.config());
-
-console.log("PORT =", process.env.PORT);
-console.log("JWT_SECRET =", process.env.JWT_SECRET);
-
 const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.use(express.json());
 
 app.get("/", (req, res) => {
   res.json({
-    mensaje: "Servidor funcionando"
+    message: "Productos"
   });
 });
 
-app.listen(3000, () => {
-  console.log("Servidor ejecutándose en puerto 3000");
+app.use("/api/products", productsRouter);
+
+app.use("/api/auth", authRouter);
+
+app.use(notFoundMiddleware);
+
+app.listen(PORT, () => {
+  console.log(`Servidor ejecutándose en puerto ${PORT}`);
 });
