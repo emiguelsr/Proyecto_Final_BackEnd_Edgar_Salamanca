@@ -1,3 +1,6 @@
+import { collection, getDocs } from "firebase/firestore";
+import { db } from "../config/firebase.js";
+
 const products = [
   {
     id: 1,
@@ -15,8 +18,21 @@ const products = [
   }
 ];
 
-export const getAllProductsModel = () => {
-  return products;
+export const getAllProductsModel = async () => {
+  const querySnapshot = await getDocs(
+    collection(db, "products")
+  );
+
+  const firestoreProducts = [];
+
+  querySnapshot.forEach((doc) => {
+    firestoreProducts.push({
+      id: doc.id,
+      ...doc.data()
+    });
+  });
+
+  return firestoreProducts;
 };
 
 export const getProductByIdModel = (id) => {

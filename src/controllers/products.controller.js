@@ -5,8 +5,8 @@ import {
   deleteProductService
 } from "../services/products.service.js";
 
-export const getAllProducts = (req, res) => {
-  const products = getAllProductsService();
+export const getAllProducts = async (req, res) => {
+  const products = await getAllProductsService();
 
   res.json(products);
 };
