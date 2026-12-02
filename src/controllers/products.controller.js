@@ -11,13 +11,21 @@ export const getAllProducts = async (req, res) => {
   res.json(products);
 };
 
-export const getProductById = (req, res) => {
-  const product = getProductByIdService(req.params.id);
+export const getProductById = async (req, res) => {
+  const product = await getProductByIdService(
+    req.params.id
+  );
+
+  if (!product) {
+    return res.status(404).json({
+      error: "Producto no encontrado"
+    });
+  }
 
   res.json(product);
 };
 
-export const createProduct = (req, res) => {
+export const createProduct = async (req, res) => {
   const { name, category, price, stock } = req.body;
 
   if (!name || !category) {
@@ -38,13 +46,17 @@ export const createProduct = (req, res) => {
     });
   }
 
-  const newProduct = createProductService(req.body);
+  const newProduct = await createProductService(
+    req.body
+  );
 
   res.status(201).json(newProduct);
 };
 
-export const deleteProduct = (req, res) => {
-  const deletedProduct = deleteProductService(req.params.id);
+export const deleteProduct = async (req, res) => {
+  const deletedProduct = await deleteProductService(
+    req.params.id
+  );
 
   if (!deletedProduct) {
     return res.status(404).json({
@@ -52,5 +64,5 @@ export const deleteProduct = (req, res) => {
     });
   }
 
-  res.json(deletedProduct);
+  res.status(200).json(deletedProduct);
 };

@@ -1,22 +1,12 @@
-import { collection, getDocs } from "firebase/firestore";
+import {
+  collection,
+  getDocs,
+  doc,
+  getDoc,
+  addDoc,
+  deleteDoc
+} from "firebase/firestore";
 import { db } from "../config/firebase.js";
-
-const products = [
-  {
-    id: 1,
-    name: "Queso Roquefort Bavaria",
-    category: "Quesos",
-    price: 100000,
-    stock: 10
-  },
-  {
-    id: 2,
-    name: "Queso Provolone Santa Rosa",
-    category: "Quesos",
-    price: 150000,
-    stock: 15
-  }
-];
 
 export const getAllProductsModel = async () => {
   const querySnapshot = await getDocs(
@@ -25,45 +15,69 @@ export const getAllProductsModel = async () => {
 
   const firestoreProducts = [];
 
-  querySnapshot.forEach((doc) => {
+  querySnapshot.forEach((docItem) => {
     firestoreProducts.push({
-      id: doc.id,
-      ...doc.data()
+      id: docItem.id,
+      ...docItem.data()
     });
   });
 
   return firestoreProducts;
 };
 
-export const getProductByIdModel = (id) => {
-  return products.find(
-    product => product.id === Number(id)
-  );
-};
+export const getProductByIdModel = async (id) => {
+  const productRef = doc(db, "products", id);
 
-export const createProductModel = (productData) => {
-  const newProduct = {
-    id: products.length + 1,
-    ...productData
-  };
+  const productSnapshot = await getDoc(productRef);
 
-  products.push(newProduct);
-
-  return newProduct;
-};
-
-export const deleteProductModel = (id) => {
-  const productIndex = products.findIndex(
-    product => product.id === Number(id)
-  );
-
-  if (productIndex === -1) {
+  if (!productSnapshot.exists()) {
     return null;
   }
 
-  const deletedProduct = products[productIndex];
+  return {
+    id: productSnapshot.id,
+    ...productSnapshot.data()
+  };
+};
 
-  products.splice(productIndex, 1);
+export const createProductModel = async (productData) => {
+  const docRef = await addDoc(
+    collection(db, "products"),
+    productData
+  );
+
+  return {
+    id: docRef.id,
+    ...productData
+  };
+};
+
+export const deleteProductModel = async (id) => {
+  console.log("ID RECIBIDO:", id);
+
+  const productRef = doc(db, "products", id);
+
+  const productSnapshot = await getDoc(productRef);
+
+  console.log("EXISTE:", productSnapshot.exists());
+
+  if (!productSnapshot.exists()) {
+    return null;
+  }
+
+  const deletedProduct = {
+    id: productSnapshot.id,
+    ...productSnapshot.data()
+  };
+
+  console.log(
+    "PRODUCTO A ELIMINAR:",
+    deletedProduct
+  );
+
+  await deleteDoc(productRef);
+
+  console.log("ELIMINADO");
 
   return deletedProduct;
 };

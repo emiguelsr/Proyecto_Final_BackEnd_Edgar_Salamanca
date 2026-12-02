@@ -5,18 +5,18 @@ import {
   deleteProductModel
 } from "../models/products.model.js";
 
-export const getAllProductsService = () => {
-  return getAllProductsModel();
+export const getAllProductsService = async () => {
+  return await getAllProductsModel();
 };
 
-export const getProductByIdService = (id) => {
-  return getProductByIdModel(id);
+export const getProductByIdService = async (id) => {
+  return await getProductByIdModel(id);
 };
 
-export const createProductService = (productData) => {
-  return createProductModel(productData);
+export const createProductService = async (productData) => {
+  return await createProductModel(productData);
 };
 
-export const deleteProductService = (id) => {
-  return deleteProductModel(id);
+export const deleteProductService = async (id) => {
+  return await deleteProductModel(id);
 };
