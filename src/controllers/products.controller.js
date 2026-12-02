@@ -20,9 +20,21 @@ export const getProductById = (req, res) => {
 export const createProduct = (req, res) => {
   const { name, category, price, stock } = req.body;
 
-  if (!name || !category || !price || stock === undefined) {
+  if (!name || !category) {
     return res.status(400).json({
-      error: "Todos los campos son obligatorios"
+      error: "Nombre y categoría son obligatorios"
+    });
+  }
+
+  if (price <= 0) {
+    return res.status(400).json({
+      error: "El precio debe ser mayor a 0"
+    });
+  }
+
+  if (stock < 0) {
+    return res.status(400).json({
+      error: "El stock no puede ser negativo"
     });
   }
 
