@@ -35,3 +35,19 @@ export const createProductModel = (productData) => {
 
   return newProduct;
 };
+
+export const deleteProductModel = (id) => {
+  const productIndex = products.findIndex(
+    product => product.id === Number(id)
+  );
+
+  if (productIndex === -1) {
+    return null;
+  }
+
+  const deletedProduct = products[productIndex];
+
+  products.splice(productIndex, 1);
+
+  return deletedProduct;
+};

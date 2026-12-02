@@ -1,7 +1,8 @@
 import {
   getAllProductsModel,
   getProductByIdModel,
-  createProductModel
+  createProductModel,
+  deleteProductModel
 } from "../models/products.model.js";
 
 export const getAllProductsService = () => {
@@ -14,4 +15,8 @@ export const getProductByIdService = (id) => {
 
 export const createProductService = (productData) => {
   return createProductModel(productData);
+};
+
+export const deleteProductService = (id) => {
+  return deleteProductModel(id);
 };
